@@ -1,0 +1,335 @@
+
+{% extends "base.html" %}
+{% block title %}NEXCART | Premium Shopping Experience{% endblock %}
+
+{% block content %}
+
+<style>
+.premium-tools {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:25px 0;
+}
+.filter-buttons {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+.filter-btn {
+    padding:10px 17px;
+    border:1px solid #ddd;
+    border-radius:30px;
+    background:white;
+    color:#222;
+    cursor:pointer;
+}
+.filter-btn.active {
+    background:#171717;
+    color:white;
+}
+.sort-select {
+    padding:11px 15px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    background:white;
+}
+.product-card {
+    position:relative;
+}
+.wishlist-btn {
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:5;
+    width:39px;
+    height:39px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    color:#222;
+    font-size:21px;
+    cursor:pointer;
+    box-shadow:0 3px 12px #0002;
+}
+.wishlist-btn.liked {
+    color:#e63946;
+}
+.product-visual img {
+    transition:transform .4s ease;
+}
+.product-card:hover .product-visual img {
+    transform:scale(1.05);
+}
+.no-filter-results {
+    display:none;
+    text-align:center;
+    padding:45px 15px;
+    grid-column:1/-1;
+}
+</style>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-kicker"><span class="kicker-line"></span> THE EVERYDAY EDIT · 2026</div>
+    <h1>Little upgrades.<br><span>Better everyday.</span></h1>
+    <p class="hero-description">Discover premium essentials, smart technology and everyday favourites.</p>
+    <div class="hero-actions">
+      <a class="button button-light" href="#products">Explore collection <span>↗</span></a>
+      <span class="hero-note">Your favourite finds, all in one place.</span>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-item"><strong>01</strong><span>Premium picks</span></div>
+      <div class="proof-divider"></div>
+      <div class="proof-item"><strong>02</strong><span>Easy shopping</span></div>
+      <div class="proof-divider"></div>
+      <div class="proof-item"><strong>03</strong><span>Order tracking</span></div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="visual-orbit orbit-one"></div>
+    <div class="visual-orbit orbit-two"></div>
+    <div class="visual-spark spark-one">✳</div>
+    <div class="visual-spark spark-two">✦</div>
+    <div class="hero-product-tile">
+      <div class="tile-top"><span class="tile-dot"></span><span>THE NEXCART EDIT</span></div>
+      <div class="tile-monogram">N<span>+</span></div>
+      <div class="tile-bottom"><span>FIND YOUR<br>EVERYDAY FAVOURITE</span><span class="tile-arrow">↗</span></div>
+    </div>
+    <div class="floating-tag">
+      <span class="floating-tag-icon">✦</span>
+      <span><strong>Made for your day</strong><small>Discover something good</small></span>
+    </div>
+  </div>
+  <div class="hero-grain"></div>
+</section>
+
+<section class="benefit-strip">
+  <div class="benefit"><span class="benefit-icon">✳</span><div><strong>Premium products</strong><small>Everyday essentials</small></div></div>
+  <div class="benefit"><span class="benefit-icon">↗</span><div><strong>Easy shopping</strong><small>Simple ordering experience</small></div></div>
+  <div class="benefit"><span class="benefit-icon">◷</span><div><strong>Order history</strong><small>Review your purchases</small></div></div>
+</section>
+
+<section class="products-section" id="products">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h2>Explore the collection<span class="heading-period">.</span></h2>
+      <p class="section-subtitle">Technology, essentials and everyday favourites.</p>
+    </div>
+    <div class="collection-count">
+      <strong>{{ products|length }}</strong>
+      <span>ITEMS<br>AVAILABLE</span>
+    </div>
+  </div>
+
+  <form class="search-bar" method="get" action="{% url 'home' %}">
+    <span class="search-symbol">⌕</span>
+    <input type="search" id="liveSearch" name="q" value="{{ query }}" placeholder="Search iPhone, headphones, AirPods..." aria-label="Search products">
+    <button type="submit">Search <span>→</span></button>
+  </form>
+
+  {% if query %}
+  <p class="search-result-note">
+    Showing results for <strong>“{{ query }}”</strong>
+    <a href="{% url 'home' %}">Clear search</a>
+  </p>
+  {% endif %}
+
+  <div class="premium-tools">
+    <div class="filter-buttons">
+      <button class="filter-btn active" type="button" data-filter="all">All Products</button>
+      <button class="filter-btn" type="button" data-filter="instock">In Stock</button>
+      <button class="filter-btn" type="button" data-filter="outstock">Sold Out</button>
+    </div>
+
+    <select class="sort-select" id="sortProducts" aria-label="Sort products">
+      <option value="default">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="az">Name: A to Z</option>
+    </select>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    {% for product in products %}
+    <article class="product-card"
+      data-name="{{ product.name|lower }}"
+      data-price="{{ product.price }}"
+      data-stock="{{ product.stock }}">
+
+      <button type="button" class="wishlist-btn" aria-label="Add to wishlist" aria-pressed="false">♡</button>
+
+      <a class="product-visual" href="{% url 'product_detail' product.pk %}" aria-label="View {{ product.name }}">
+
+        {% if product.image_url %}
+          <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+          <div class="image-placeholder"><span>N</span><small>NEXCART FIND</small></div>
+        {% endif %}
+
+        <span class="product-tag">PREMIUM PICK</span>
+        <span class="quick-view">View item <b>↗</b></span>
+      </a>
+
+      <div class="product-card-body">
+        <div class="product-meta">
+          <span>THE NEXCART EDIT</span>
+          {% if product.stock > 0 %}
+            <span class="stock-indicator"><i></i> In stock</span>
+          {% else %}
+            <span class="stock-indicator stock-out">Sold out</span>
+          {% endif %}
+        </div>
+
+        <a class="product-title-link" href="{% url 'product_detail' product.pk %}">
+          <h3>{{ product.name }}</h3>
+        </a>
+
+        <p class="product-description">{{ product.description|truncatechars:78 }}</p>
+
+        <div class="product-card-bottom">
+          <strong class="product-price">₹{{ product.price }}</strong>
+
+          <form method="post" action="{% url 'add_to_cart' product.pk %}">
+            {% csrf_token %}
+            <button class="add-button" type="submit" {% if product.stock == 0 %}disabled{% endif %}>
+              Add to bag <span>+</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </article>
+
+    {% empty %}
+    <div class="empty-state">
+      <span class="empty-icon">⌕</span>
+      <h3>{% if query %}No matches found{% else %}Your collection is taking shape{% endif %}</h3>
+      <p>{% if query %}Try another product name.{% else %}Add your first product from Django Admin.{% endif %}</p>
+      <a class="button button-dark" href="/admin/store/product/add/">Add Product ↗</a>
+    </div>
+    {% endfor %}
+
+    <div class="no-filter-results" id="noFilterResults">
+      <h3>No products found</h3>
+      <p>Try another search or filter.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="bottom-banner">
+  <div>
+    <p class="eyebrow">YOUR NEXT GREAT FIND IS HERE</p>
+    <h2>Make room for<br><em>something good.</em></h2>
+  </div>
+  <a href="#products" class="banner-link">Browse collection <span>↗</span></a>
+  <div class="banner-mark">N.</div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const grid = document.getElementById("productGrid");
+  const search = document.getElementById("liveSearch");
+  const sort = document.getElementById("sortProducts");
+  const buttons = document.querySelectorAll(".filter-btn");
+  const empty = document.getElementById("noFilterResults");
+
+  if (!grid) return;
+
+  let currentFilter = "all";
+
+  const cards = Array.from(grid.querySelectorAll(".product-card"));
+
+  function updateProducts() {
+    const query = search ? search.value.toLowerCase().trim() : "";
+    let visible = 0;
+
+    cards.forEach(card => {
+      const name = card.dataset.name || "";
+      const stock = Number(card.dataset.stock);
+      const matchesSearch = name.includes(query);
+
+      let matchesFilter = true;
+
+      if (currentFilter === "instock") matchesFilter = stock > 0;
+      if (currentFilter === "outstock") matchesFilter = stock <= 0;
+
+      const show = matchesSearch && matchesFilter;
+
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+
+    empty.style.display = visible === 0 ? "block" : "none";
+  }
+
+  if (search) {
+    search.addEventListener("input", updateProducts);
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener("click", function () {
+      buttons.forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      currentFilter = this.dataset.filter;
+      updateProducts();
+    });
+  });
+
+  if (sort) {
+    sort.addEventListener("change", function () {
+      const mode = this.value;
+
+      cards.sort((a, b) => {
+        if (mode === "low") return Number(a.dataset.price) - Number(b.dataset.price);
+        if (mode === "high") return Number(b.dataset.price) - Number(a.dataset.price);
+        if (mode === "az") return a.dataset.name.localeCompare(b.dataset.name);
+        return cards.indexOf(a) - cards.indexOf(b);
+      });
+
+      cards.forEach(card => grid.insertBefore(card, empty));
+      updateProducts();
+    });
+  }
+
+  // Wishlist saved in this browser
+  const saved = JSON.parse(localStorage.getItem("nexcartWishlist") || "[]");
+
+  document.querySelectorAll(".wishlist-btn").forEach(button => {
+    const card = button.closest(".product-card");
+    const name = card.dataset.name;
+
+    function setLiked(liked) {
+      button.classList.toggle("liked", liked);
+      button.textContent = liked ? "♥" : "♡";
+      button.setAttribute("aria-pressed", liked ? "true" : "false");
+    }
+
+    setLiked(saved.includes(name));
+
+    button.addEventListener("click", function () {
+      const index = saved.indexOf(name);
+
+      if (index === -1) {
+        saved.push(name);
+        setLiked(true);
+      } else {
+        saved.splice(index, 1);
+        setLiked(false);
+      }
+
+      localStorage.setItem("nexcartWishlist", JSON.stringify(saved));
+    });
+  });
+
+  updateProducts();
+});
+</script>
+
+{% endblock %}

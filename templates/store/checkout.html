@@ -1,0 +1,242 @@
+
+{% extends "base.html" %}
+{% block title %}Checkout | NEXCART{% endblock %}
+
+{% block content %}
+
+<style>
+.checkout-page { padding:25px 0 75px; }
+
+.checkout-heading { margin-bottom:35px; }
+.checkout-heading .eyebrow { color:#999; font-size:11px; letter-spacing:3px; }
+.checkout-heading h1 { font-size:clamp(35px,5vw,52px); letter-spacing:-2px; margin:12px 0; }
+.checkout-heading p { color:#888; font-size:14px; }
+
+.checkout-layout {
+  display:grid;
+  grid-template-columns:1.25fr .8fr;
+  gap:35px;
+  align-items:start;
+}
+
+.checkout-form-panel, .checkout-summary {
+  border:1px solid #eaeaea;
+  border-radius:16px;
+  padding:30px;
+  background:#fff;
+}
+
+.panel-heading {
+  display:flex;
+  gap:17px;
+  align-items:flex-start;
+  margin-bottom:28px;
+}
+
+.panel-heading > span {
+  background:#111;
+  color:white;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  flex-shrink:0;
+}
+
+.panel-heading h2 { font-size:21px; margin:2px 0 7px; }
+.panel-heading p { color:#999; font-size:13px; margin:0; }
+
+.premium-form p { margin:0 0 19px; }
+
+.premium-form label {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:8px;
+  color:#333;
+}
+
+.premium-form input,
+.premium-form textarea,
+.premium-form select {
+  width:100%;
+  padding:14px;
+  border:1px solid #e3e3e3;
+  border-radius:8px;
+  background:#fafafa;
+  font:inherit;
+  font-size:14px;
+  outline:none;
+  box-sizing:border-box;
+}
+
+.premium-form input:focus,
+.premium-form textarea:focus,
+.premium-form select:focus {
+  border-color:#777;
+  background:white;
+}
+
+.premium-form ul.errorlist {
+  color:#c33;
+  font-size:12px;
+  padding-left:18px;
+}
+
+.form-note {
+  background:#f7f7f5;
+  padding:14px;
+  border-radius:8px;
+  color:#888;
+  font-size:12px;
+  line-height:1.7;
+  margin:25px 0;
+}
+
+.checkout-submit {
+  width:100%;
+  padding:17px;
+  border:0;
+  border-radius:8px;
+  background:#111;
+  color:white;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.checkout-submit:hover { background:#333; }
+
+.checkout-summary {
+  background:#f8f8f6;
+  border:0;
+  position:sticky;
+  top:25px;
+}
+
+.checkout-summary .eyebrow {
+  color:#999;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.checkout-summary h2 { font-size:25px; margin:12px 0 25px; }
+
+.checkout-product {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:17px 0;
+  border-bottom:1px solid #e6e6e3;
+  font-size:13px;
+}
+
+.checkout-product strong { display:block; font-weight:600; }
+.checkout-product small { display:block; color:#999; margin-top:6px; }
+.checkout-product b { white-space:nowrap; }
+
+.checkout-summary .summary-total {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 0;
+  margin-top:8px;
+  border-top:1px solid #ddd;
+  font-size:14px;
+}
+
+.checkout-summary .summary-total strong { font-size:24px; }
+
+.summary-footnote {
+  color:#999;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+@media(max-width:800px) {
+  .checkout-layout { grid-template-columns:1fr; }
+  .checkout-summary { position:static; }
+}
+
+@media(max-width:480px) {
+  .checkout-form-panel, .checkout-summary { padding:21px; }
+  .panel-heading h2 { font-size:18px; }
+}
+</style>
+
+<div class="checkout-page">
+
+  <div class="checkout-heading">
+    <p class="eyebrow">THE FINAL STEP</p>
+    <h1>Delivery details<span>.</span></h1>
+    <p>Tell us where to send your NEXCART finds.</p>
+  </div>
+
+  <div class="checkout-layout">
+
+    <section class="checkout-form-panel">
+
+      <div class="panel-heading">
+        <span>01</span>
+        <div>
+          <h2>Where should we deliver?</h2>
+          <p>Your contact and delivery information.</p>
+        </div>
+      </div>
+
+      <form method="post" class="premium-form">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <p class="form-note">
+          Demo checkout for the internship project.
+          No online payment will be collected.
+        </p>
+
+        <button class="checkout-submit" type="submit">
+          Place demo order <span>↗</span>
+        </button>
+
+      </form>
+
+    </section>
+
+    <aside class="checkout-summary">
+
+      <p class="eyebrow">ORDER SUMMARY</p>
+      <h2>Your selection.</h2>
+
+      {% for item in items %}
+      <div class="checkout-product">
+        <div>
+          <strong>{{ item.product.name }}</strong>
+          <small>Quantity: {{ item.quantity }}</small>
+        </div>
+        <b>₹{{ item.line_total }}</b>
+      </div>
+      {% endfor %}
+
+      <div class="summary-total">
+        <span>Order total</span>
+        <strong>₹{{ total }}</strong>
+      </div>
+
+      <p class="summary-footnote">
+        Your order will be saved to your account after successful submission.
+      </p>
+
+    </aside>
+
+  </div>
+
+</div>
+
+{% endblock %}

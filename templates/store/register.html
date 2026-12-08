@@ -1,0 +1,220 @@
+
+{% extends "base.html" %}
+{% block title %}Create Account | NEXCART{% endblock %}
+
+{% block content %}
+
+<style>
+.auth-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:590px;
+  margin:35px 0 70px;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid #eee;
+}
+
+.auth-aside {
+  background:#111;
+  color:white;
+  padding:55px 45px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.auth-aside .eyebrow {
+  color:#aaa;
+  letter-spacing:3px;
+  font-size:11px;
+}
+
+.auth-aside h1 {
+  font-size:clamp(40px,5vw,62px);
+  line-height:1.05;
+  letter-spacing:-2px;
+  margin:25px 0;
+}
+
+.auth-aside h1 em {
+  color:#c7b9a0;
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+.auth-aside > p:not(.eyebrow) {
+  color:#aaa;
+  font-size:14px;
+  line-height:1.9;
+  max-width:330px;
+}
+
+.auth-aside-mark {
+  position:absolute;
+  right:30px;
+  bottom:15px;
+  font-size:130px;
+  font-weight:800;
+  color:rgba(255,255,255,.07);
+  letter-spacing:-10px;
+}
+
+.auth-aside-mark span { color:#c7b9a0; }
+
+.form-card {
+  padding:45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:white;
+}
+
+.form-card .eyebrow {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#999;
+}
+
+.form-card h2 {
+  font-size:32px;
+  letter-spacing:-1px;
+  margin:14px 0 8px;
+}
+
+.form-intro {
+  color:#999;
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.premium-form p { margin:0 0 15px; }
+
+.premium-form label {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:7px;
+  color:#333;
+}
+
+.premium-form input {
+  width:100%;
+  box-sizing:border-box;
+  padding:14px;
+  border:1px solid #e5e5e5;
+  border-radius:8px;
+  background:#fafafa;
+  font-size:14px;
+  outline:none;
+}
+
+.premium-form input:focus {
+  border-color:#777;
+  background:white;
+}
+
+.premium-form ul {
+  color:#c33;
+  font-size:12px;
+  padding-left:18px;
+}
+
+.premium-form .helptext {
+  display:block;
+  color:#999;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:6px;
+}
+
+.button.full {
+  width:100%;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border:0;
+  border-radius:8px;
+  background:#111;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.button.full:hover { background:#333; }
+
+.auth-switch {
+  color:#888;
+  font-size:13px;
+  margin-top:22px;
+  text-align:center;
+}
+
+.auth-switch a {
+  color:#111;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.auth-switch a:hover { text-decoration:underline; }
+
+@media(max-width:750px) {
+  .auth-layout { grid-template-columns:1fr; }
+  .auth-aside { padding:40px 30px; min-height:250px; }
+  .auth-aside h1 { font-size:43px; margin:15px 0; }
+  .auth-aside-mark { font-size:80px; }
+  .form-card { padding:35px 25px; }
+}
+</style>
+
+<div class="auth-layout">
+
+  <div class="auth-aside">
+    <p class="eyebrow">A BETTER WAY TO SHOP</p>
+
+    <h1>
+      Good finds<br>
+      <em>start here.</em>
+    </h1>
+
+    <p>
+      Create an account to place orders and keep your shopping history together.
+    </p>
+
+    <div class="auth-aside-mark">N<span>+</span></div>
+  </div>
+
+  <section class="form-card">
+
+    <p class="eyebrow">JOIN THE NEXCART EDIT</p>
+
+    <h2>Create your account</h2>
+
+    <p class="form-intro">
+      A few details and you are ready to explore.
+    </p>
+
+    <form method="post" class="premium-form">
+      {% csrf_token %}
+
+      {{ form.as_p }}
+
+      <button class="button full" type="submit">
+        Create account <span>↗</span>
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account?
+      <a href="{% url 'login' %}">Log in</a>
+    </p>
+
+  </section>
+
+</div>
+
+{% endblock %}

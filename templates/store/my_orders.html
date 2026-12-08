@@ -1,0 +1,223 @@
+
+{% extends "base.html" %}
+{% block title %}My Orders | NEXCART{% endblock %}
+
+{% block content %}
+
+<style>
+.orders-page { padding:25px 0 75px; }
+
+.orders-heading { margin-bottom:35px; }
+.orders-heading .eyebrow {
+  color:#999;
+  font-size:11px;
+  letter-spacing:3px;
+}
+.orders-heading h1 {
+  font-size:clamp(35px,5vw,52px);
+  letter-spacing:-2px;
+  margin:12px 0;
+}
+.orders-heading h1 span { color:#aaa; }
+.orders-heading p { color:#888; font-size:14px; }
+
+.orders-list {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.order-card {
+  border:1px solid #e9e9e9;
+  border-radius:15px;
+  padding:25px;
+  background:white;
+  transition:box-shadow .25s, transform .25s;
+}
+
+.order-card:hover {
+  box-shadow:0 12px 35px rgba(0,0,0,.05);
+  transform:translateY(-2px);
+}
+
+.order-card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  padding-bottom:20px;
+  border-bottom:1px solid #eee;
+}
+
+.order-card-top .eyebrow {
+  color:#999;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.order-date {
+  color:#888;
+  font-size:12px;
+  margin:7px 0 0;
+}
+
+.status-pill {
+  padding:8px 14px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:600;
+  background:#f0f0f0;
+  color:#555;
+}
+
+.status-placed {
+  background:#eaf5ed;
+  color:#26834c;
+}
+
+.status-processing {
+  background:#fff3df;
+  color:#a66a12;
+}
+
+.status-shipped {
+  background:#eaf1ff;
+  color:#3766b2;
+}
+
+.status-delivered {
+  background:#e7f5eb;
+  color:#21834b;
+}
+
+.order-products { padding:15px 0; }
+
+.order-products > div {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:11px 0;
+  font-size:13px;
+}
+
+.order-products span { color:#555; }
+.order-products b { color:#999; font-weight:500; }
+.order-products strong { white-space:nowrap; }
+
+.order-card-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #eee;
+  padding-top:20px;
+  font-size:13px;
+  color:#777;
+}
+
+.order-card-bottom strong {
+  color:#111;
+  font-size:21px;
+}
+
+.empty-state {
+  text-align:center;
+  padding:75px 20px;
+  border-radius:16px;
+  background:#f8f8f6;
+}
+
+.empty-icon { font-size:45px; color:#aaa; }
+.empty-state h3 { font-size:23px; margin:18px 0 10px; }
+.empty-state p { color:#888; font-size:14px; margin-bottom:25px; }
+
+.empty-state .button {
+  display:inline-flex;
+  gap:18px;
+  padding:15px 22px;
+  border-radius:8px;
+  background:#111;
+  color:white;
+  text-decoration:none;
+}
+
+@media(max-width:520px) {
+  .order-card { padding:18px; }
+  .order-products > div { font-size:12px; }
+  .order-card-bottom strong { font-size:19px; }
+}
+</style>
+
+<div class="orders-page">
+
+  <div class="orders-heading">
+    <p class="eyebrow">YOUR NEXCART ACTIVITY</p>
+    <h1>Order history<span>.</span></h1>
+    <p>A little record of the good things you picked.</p>
+  </div>
+
+  <div class="orders-list">
+
+    {% for order in orders %}
+
+    <article class="order-card">
+
+      <div class="order-card-top">
+
+        <div>
+          <span class="eyebrow">ORDER #{{ order.pk }}</span>
+          <p class="order-date">
+            Placed {{ order.created_at|date:"d M Y · h:i A" }}
+          </p>
+        </div>
+
+        <span class="status-pill status-{{ order.status }}">
+          {{ order.get_status_display }}
+        </span>
+
+      </div>
+
+      <div class="order-products">
+
+        {% for item in order.items.all %}
+
+        <div>
+          <span>
+            {{ item.product.name }}
+            <b>× {{ item.quantity }}</b>
+          </span>
+
+          <strong>₹{{ item.line_total }}</strong>
+        </div>
+
+        {% endfor %}
+
+      </div>
+
+      <div class="order-card-bottom">
+        <span>Order total</span>
+        <strong>₹{{ order.total }}</strong>
+      </div>
+
+    </article>
+
+    {% empty %}
+
+    <div class="empty-state">
+      <span class="empty-icon">◷</span>
+      <h3>No orders just yet.</h3>
+      <p>Your future favourites will show up here.</p>
+
+      <a class="button" href="{% url 'home' %}">
+        Start exploring <span>↗</span>
+      </a>
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% endblock %}

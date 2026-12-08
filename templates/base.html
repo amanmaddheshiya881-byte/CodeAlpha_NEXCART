@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="NEXCART — thoughtfully picked essentials for everyday life.">
+  <title>{% block title %}NEXCART | Shop smarter{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> GOOD FINDS. GREAT EVERYDAY PRICES. <span class="announcement-extra">&nbsp;—&nbsp; WELCOME TO NEXCART</span></div>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="NEXCART home"><span class="brand-mark">N</span><span>NEX<span class="brand-accent">CART</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="{% url 'home' %}">Discover</a>
+      <a class="nav-link" href="{% url 'home' %}#products">Shop all</a>
+      {% if user.is_authenticated %}<a class="nav-link" href="{% url 'my_orders' %}">My orders</a>{% endif %}
+    </nav>
+    <div class="header-actions">
+      {% if user.is_authenticated %}<span class="user-greeting">Hi, {{ user.username }}</span>{% endif %}
+      <a class="cart-link" href="{% url 'cart' %}" aria-label="Shopping cart"><span class="cart-icon"> bag </span><span>Cart</span>{% if cart_count %}<span class="cart-count">{{ cart_count }}</span>{% endif %}</a>
+      {% if user.is_authenticated %}
+        <form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-link" type="submit">Log out</button></form>
+      {% else %}
+        <a class="login-link" href="{% url 'login' %}">Log in</a>
+        <a class="header-cta" href="{% url 'register' %}">Create account <span>↗</span></a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="page-shell">
+    {% if messages %}<div class="message-stack">{% for message in messages %}<div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NEX<span class="brand-accent">CART</span></span></a><p class="footer-note">Thoughtful picks. Everyday essentials.<br>Shopping made a little more delightful.</p></div>
+      <div class="footer-links"><span class="footer-label">EXPLORE</span><a href="{% url 'home' %}">Discover</a><a href="{% url 'home' %}#products">Shop products</a><a href="{% url 'cart' %}">Your cart</a></div>
+      <div class="footer-links"><span class="footer-label">YOUR ACCOUNT</span>{% if user.is_authenticated %}<a href="{% url 'my_orders' %}">Order history</a>{% else %}<a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Create account</a>{% endif %}<a href="/admin/">Store admin</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NEXCART. Built with care.</span><span>CodeAlpha · Full Stack Development</span></div>
+  </footer>
+</body>
+</html>
