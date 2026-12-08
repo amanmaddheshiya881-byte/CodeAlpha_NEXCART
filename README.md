@@ -1,51 +1,69 @@
-# NEXCART — Premium Storefront Upgrade
+# 🛍️ NEXCART – Modern E-Commerce Website
 
-A Django e-commerce internship project with a polished, responsive storefront.
+NEXCART is a modern e-commerce web application built using Python and Django. It provides a smooth online shopping experience with product browsing, cart management, user authentication, and order tracking.
 
-## What's included
-- Premium NEXCART storefront with a dark editorial hero, responsive navigation, benefit strip and refined product cards
-- Product search by product name or description
-- Product detail pages with availability and add-to-bag actions
-- Shopping cart with quantity badge, item removal and order summary
-- Registration, login, checkout and order history screens
-- Django admin for managing products and orders
-- SQLite configured by default for simple local development
-- Existing product, cart, stock and order workflows retained
+## ✨ Features
 
-## Windows setup (PowerShell)
+- 🏠 Premium and responsive homepage
+- 🛒 Add to Cart and Remove from Cart
+- 📦 Product listing and product details
+- 🔐 User Registration and Login
+- 💳 Checkout and Demo Order Placement
+- 📋 My Orders – View placed orders
+- ⚙️ Django Admin – Manage products
+- 📱 Responsive user interface
 
-1. Open this folder in VS Code.
-2. Create and activate a virtual environment if you do not already have one:
+## 🛠️ Technologies Used
 
-```powershell
-py -m venv venv
-.\venv\Scripts\Activate.ps1
-```
+- Python
+- Django
+- HTML
+- CSS
+- JavaScript
+- SQLite
+- Git & GitHub
 
-3. Install dependencies:
+## 🚀 Run Locally
 
-```powershell
-python -m pip install -r requirements.txt
-```
+1. Clone the repository:
 
-4. Apply migrations and start the server:
+   `git clone https://github.com/amanmaddheshiya881-byte/NEXCART.git`
 
-```powershell
-python manage.py migrate
-python manage.py runserver
-```
+2. Open the project folder:
 
-5. Open the store and admin:
-- Store: http://127.0.0.1:8000/
-- Admin: http://127.0.0.1:8000/admin/
+   `cd NEXCART`
 
-## Updating an existing NEXCART installation
+3. Create a virtual environment:
 
-This source package does **not** include `db.sqlite3` or the `venv` folder. When copying these files into an existing project folder, keep your existing `db.sqlite3` and `venv` folder. The database file contains your local products and orders.
+   `python -m venv venv`
 
-## Important notes
-- Checkout is a demo flow. It saves orders but does not collect online payments.
-- SQLite is used for local development to avoid native MySQL driver issues on Windows. MySQL can be configured later if required.
-- `DEBUG=True` and the development secret key are for local learning only. Do not deploy this configuration publicly.
-- Before deployment, configure environment variables, production security settings, HTTPS and static-file hosting.
-- Do not publish database files, passwords, secret keys or customer details to GitHub.
+4. Activate it (Windows):
+
+   `venv\Scripts\activate`
+
+5. Install dependencies:
+
+   `pip install -r requirements.txt`
+
+6. Apply migrations:
+
+   `python manage.py migrate`
+
+7. Start the server:
+
+   `python manage.py runserver`
+
+8. Open `http://127.0.0.1:8000/` in your browser.
+
+## 👨‍💻 Developer
+
+**Aman Maddheshiya**
+
+BCA Student | Aspiring Software Developer
+
+- GitHub: [amanmaddheshiya881-byte](https://github.com/amanmaddheshiya881-byte)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/aman-maddheshiya-919708434)
+
+## 📌 Project Note
+
+NEXCART is an educational e-commerce project developed for learning and internship practice. Checkout currently uses demo order placement; no real payment gateway is integrated.
